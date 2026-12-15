@@ -1,0 +1,42 @@
+/* ==========================================================================
+   LAYOUT
+   One consistent page width, side margin and section rhythm.
+   ========================================================================== */
+
+/* Centres content, caps its width, and keeps side margins on small screens */
+.container {
+    width: min(100% - 2 * var(--page-margin), var(--content-max));
+    margin-inline: auto;
+}
+
+/* Every major homepage section gets the same generous vertical space */
+.section {
+    padding-block: var(--section-space);
+}
+
+/* Background variants. The page stays cream-led, so use these rarely. */
+.section--paper {
+    background: var(--color-surface);
+}
+
+.section--ink {
+    background: var(--ink);
+    color: var(--ivory);
+}
+
+/* Vertical rhythm helper: spaces direct children evenly */
+.stack>*+* {
+    margin-top: var(--stack-gap, var(--space-sm));
+}
+
+.stack--lg {
+    --stack-gap: var(--gap-major);
+}
+
+/* A wrapping row with even gaps (for buttons, tags, labels) */
+.cluster {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm);
+}

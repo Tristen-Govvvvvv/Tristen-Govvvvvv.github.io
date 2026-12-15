@@ -1,0 +1,148 @@
+/* ==========================================================================
+   REUSABLE COMPONENT STYLES
+   Button, Label and SectionHeading. Styles for bigger features (television,
+   dollhouse, fortune card) will live next to those components later.
+   ========================================================================== */
+
+/* ---------- Button ---------- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    padding: 0.85rem 1.6rem;
+    border: var(--line-thick) solid var(--ink);
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--ivory);
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    --btn-shadow: var(--ink);
+    box-shadow: 4px 4px 0 var(--btn-shadow);
+    transition:
+        transform var(--duration-fast) var(--ease-snappy),
+        box-shadow var(--duration-fast) var(--ease-snappy),
+        background var(--duration-fast) var(--ease-snappy),
+        color var(--duration-fast) var(--ease-snappy);
+}
+
+/* Pressing down: the button moves into its own shadow, like a printed stamp */
+.btn:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--btn-shadow);
+}
+
+.btn:active {
+    transform: translate(4px, 4px);
+    box-shadow: 0 0 0 var(--btn-shadow);
+}
+
+.btn--outline {
+    background: transparent;
+    color: var(--ink);
+}
+
+.btn--outline:hover {
+    background: var(--ink);
+    color: var(--ivory);
+}
+
+.btn--accent {
+    background: var(--crimson);
+    border-color: var(--ink);
+    color: var(--ivory);
+}
+
+.btn__arrow {
+    font-size: 1.1em;
+    line-height: 1;
+}
+
+/* Buttons on a dark (ink) section: flip the colours so they stay visible */
+.section--ink .btn {
+    --btn-shadow: var(--crimson);
+    border-color: var(--ivory);
+    background: var(--ivory);
+    color: var(--ink);
+}
+
+.section--ink .btn--outline {
+    background: transparent;
+    color: var(--ivory);
+}
+
+.section--ink .btn--outline:hover {
+    background: var(--ivory);
+    color: var(--ink);
+}
+
+.section--ink .btn--accent {
+    background: var(--crimson);
+    color: var(--ivory);
+}
+
+/* ---------- Label (small vintage typewriter text) ---------- */
+.label {
+    display: inline-block;
+    font-family: var(--font-decor);
+    font-size: var(--text-xs);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+}
+
+/* The "rubber stamp" variant: crimson, boxed, slightly crooked */
+.label--stamp {
+    padding: 0.25rem 0.7rem;
+    border: 2px solid var(--crimson);
+    border-radius: 3px;
+    color: var(--crimson);
+    transform: rotate(-3deg);
+}
+
+/* ---------- Section heading ---------- */
+/* On dark sections the muted grey and crimson are too faint for small text */
+.section--ink {
+    --color-text-muted: var(--parchment);
+    --color-border: var(--dusty);
+}
+
+.section--ink .section-heading__number {
+    color: var(--ivory);
+}
+
+.section-heading {
+    display: grid;
+    gap: var(--space-md);
+}
+
+/* "01 / THE WORK ————————" with a thin rule filling the rest of the line */
+.section-heading__marker {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font-family: var(--font-decor);
+    font-size: var(--text-xs);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+}
+
+.section-heading__number {
+    color: var(--crimson);
+}
+
+.section-heading__rule {
+    flex: 1;
+    height: var(--line-thin);
+    background: var(--color-border);
+}
+
+.section-heading__intro {
+    font-size: var(--text-lg);
+    color: var(--color-text-muted);
+}
