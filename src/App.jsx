@@ -1,9 +1,15 @@
-import StyleGuide from './pages/StyleGuide.jsx'
+import Navbar from './components/Navbar.jsx'
+import Home from './pages/Home.jsx'
 
-// Temporary: while we build the design foundation, the whole app is the style guide.
-// In a later phase this file will hold the routes (Home and project pages).
+// The top of the app: the navigation bar plus the homepage.
+// Later, this file will also hold the routes for the project detail pages.
 function App() {
-  return <StyleGuide />
+  return (
+    <>
+      <Navbar />
+      <Home />
+    </>
+  )
 }
 
 export default App

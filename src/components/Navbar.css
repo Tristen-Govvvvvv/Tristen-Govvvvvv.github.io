@@ -1,0 +1,187 @@
+/* ==========================================================================
+   NAVBAR
+   Name on the left, links on the right. Stays at the top while scrolling.
+   ========================================================================== */
+
+:root {
+    --nav-height: 4.5rem;
+}
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    border-bottom: var(--line-thin) solid transparent;
+    transition:
+        background var(--duration-base) var(--ease-snappy),
+        border-color var(--duration-base) var(--ease-snappy);
+}
+
+/* After scrolling (or with the mobile menu open): cream bar with a thin rule */
+.navbar--solid {
+    background: var(--color-bg);
+    border-bottom-color: var(--color-border);
+}
+
+.navbar__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--nav-height);
+}
+
+.navbar__logo {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    letter-spacing: 0.02em;
+    text-decoration: none;
+}
+
+.navbar__dot {
+    color: var(--crimson);
+}
+
+.navbar__links ul {
+    display: flex;
+    gap: var(--space-lg);
+    padding: 0;
+    list-style: none;
+}
+
+.navbar__links a {
+    font-size: var(--text-sm);
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding-block: var(--space-xs);
+    background-image: linear-gradient(var(--crimson), var(--crimson));
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0 3px;
+    transition: background-size var(--duration-base) var(--ease-snappy);
+}
+
+.navbar__links a:hover {
+    background-size: 100% 3px;
+}
+
+/* The menu button only exists on small screens */
+.navbar__toggle {
+    display: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    border: var(--line-thick) solid var(--ink);
+    border-radius: 999px;
+    background: transparent;
+    cursor: pointer;
+}
+
+/* The three-bar "hamburger" icon, drawn with one element and two pseudo-elements */
+.navbar__bars,
+.navbar__bars::before,
+.navbar__bars::after {
+    display: block;
+    width: 1.1rem;
+    height: 3px;
+    background: var(--ink);
+    border-radius: 2px;
+    transition:
+        transform var(--duration-fast) var(--ease-snappy),
+        background var(--duration-fast) var(--ease-snappy);
+}
+
+.navbar__bars {
+    position: relative;
+}
+
+.navbar__bars::before,
+.navbar__bars::after {
+    content: '';
+    position: absolute;
+    left: 0;
+}
+
+.navbar__bars::before {
+    top: -6px;
+}
+
+.navbar__bars::after {
+    top: 6px;
+}
+
+/* Turns into an X when the menu is open */
+.navbar__toggle[aria-expanded='true'] .navbar__bars {
+    background: transparent;
+}
+
+.navbar__toggle[aria-expanded='true'] .navbar__bars::before {
+    transform: translateY(6px) rotate(45deg);
+}
+
+.navbar__toggle[aria-expanded='true'] .navbar__bars::after {
+    transform: translateY(-6px) rotate(-45deg);
+}
+
+/* "Skip to content": invisible until a keyboard user tabs onto it */
+.skip-link {
+    position: absolute;
+    left: var(--space-sm);
+    top: -4rem;
+    z-index: 60;
+    padding: var(--space-xs) var(--space-sm);
+    background: var(--ink);
+    color: var(--ivory);
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.skip-link:focus {
+    top: var(--space-xs);
+}
+
+/* Landing spot offset so sections are not hidden under the sticky bar */
+.section[id] {
+    scroll-margin-top: var(--nav-height);
+}
+
+/* ---- Mobile ---- */
+@media (max-width: 47.9375em) {
+    .navbar__toggle {
+        display: inline-flex;
+    }
+
+    .navbar__links {
+        display: none;
+        position: absolute;
+        top: var(--nav-height);
+        left: 0;
+        right: 0;
+        padding: var(--space-md) var(--page-margin) var(--space-lg);
+        background: var(--color-bg);
+        border-bottom: var(--line-thin) solid var(--color-border);
+    }
+
+    .navbar__links--open {
+        display: block;
+    }
+
+    .navbar__links ul {
+        flex-direction: column;
+        gap: var(--space-sm);
+    }
+
+    .navbar__links a {
+        font-family: var(--font-display);
+        font-size: var(--text-xl);
+        font-weight: 400;
+        letter-spacing: 0;
+    }
+}
+
+/* The skip link's landing spot should not show a focus ring */
+#main:focus {
+    outline: none;
+}

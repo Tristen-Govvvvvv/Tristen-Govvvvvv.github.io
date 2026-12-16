@@ -146,3 +146,29 @@
     font-size: var(--text-lg);
     color: var(--color-text-muted);
 }
+
+/* ---------- Placeholder (temporary, removed as sections get built) ---------- */
+.placeholder {
+    display: grid;
+    gap: var(--space-xs);
+    place-content: center;
+    min-height: 16rem;
+    padding: var(--space-lg);
+    border: 2px dashed var(--color-border);
+    border-radius: var(--radius-md);
+    text-align: center;
+    justify-items: center;
+}
+
+.placeholder__title {
+    font-weight: 800;
+}
+
+.placeholder__note {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+}
+
+.section--ink .placeholder {
+    border-color: var(--dusty);
+}

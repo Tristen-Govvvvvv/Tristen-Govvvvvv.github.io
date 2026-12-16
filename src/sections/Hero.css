@@ -1,0 +1,63 @@
+/* ==========================================================================
+   HERO
+   Big headline on the left, portal on the right. On wide screens the headline
+   is allowed to run across the portal; on small screens everything stacks.
+   ========================================================================== */
+
+.hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: calc(100vh - var(--nav-height));
+    padding-top: var(--space-lg);
+    padding-bottom: var(--space-lg);
+}
+
+.hero__grid {
+    position: relative;
+    display: grid;
+    gap: var(--gap-major);
+    align-content: center;
+    flex: 1;
+    padding-block: var(--space-md);
+}
+
+.hero__copy {
+    --stack-gap: var(--space-md);
+    position: relative;
+    z-index: 1;
+    /* keeps the words above the portal where they overlap */
+}
+
+.hero__headline {
+    text-wrap: balance;
+}
+
+.hero__role {
+    font-family: var(--font-body);
+    font-size: var(--text-lg);
+    font-weight: 800;
+}
+
+.hero__intro {
+    color: var(--color-text-muted);
+    max-width: 40ch;
+}
+
+.hero__footer {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-sm);
+}
+
+/* Wide screens: the portal sits behind the right side of the headline */
+@media (min-width: 60em) {
+    .hero__portal {
+        position: absolute;
+        top: 50%;
+        right: 0;
+        width: 42%;
+        aspect-ratio: 1;
+        transform: translateY(-50%);
+    }
+}
