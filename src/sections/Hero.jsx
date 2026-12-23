@@ -1,11 +1,10 @@
 import Button from '../components/Button.jsx'
 import Label from '../components/Label.jsx'
-import Placeholder from '../components/Placeholder.jsx'
 import { siteData } from '../data/site.js'
+import HeroPortal from './HeroPortal.jsx'
 import './Hero.css'
 
-// Section: Hero. For now this is the typography and layout only.
-// The black portal illustration replaces the placeholder in a later phase.
+// Section: Hero. Headline on the left, the spiral portal on the right.
 
 function Hero() {
     return (
@@ -26,7 +25,7 @@ function Hero() {
                 </div>
 
                 <div className="hero__portal">
-                    <Placeholder title="Portal illustration" note="Black swirl with small cartoon characters." />
+                    <HeroPortal />
                 </div>
             </div>
 

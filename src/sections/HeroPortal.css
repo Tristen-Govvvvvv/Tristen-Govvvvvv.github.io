@@ -1,0 +1,73 @@
+/* ==========================================================================
+   HERO PORTAL
+   The swirl is one picture. The small characters are positioned on top of it
+   using percentages, so they stay in the same place at every size.
+   ========================================================================== */
+
+.portal {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+}
+
+/* A very slow turn, so the portal feels alive without competing with the headline.
+   The centre of the swirl is at 64% across and 50% down inside its picture. */
+.portal__swirl {
+    width: 100%;
+    height: 100%;
+    transform-origin: 64% 50%;
+    animation: portal-turn 240s linear infinite;
+    will-change: transform;
+}
+
+@keyframes portal-turn {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* One character. --x and --y are its centre as a percentage of the portal. */
+.portal__item {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--w);
+    transform: translate(-50%, -50%) rotate(var(--rot, 0deg));
+}
+
+.portal__float {
+    animation: portal-float 6s ease-in-out infinite alternate;
+    animation-delay: var(--delay, 0s);
+}
+
+@keyframes portal-float {
+    from {
+        transform: translateY(0) rotate(-1.5deg);
+    }
+
+    to {
+        transform: translateY(-0.6rem) rotate(1.5deg);
+    }
+}
+
+.portal__item img {
+    width: 100%;
+    height: auto;
+}
+
+/* Temporary stand-in shown until the real artwork exists */
+.portal__slot {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    padding: var(--space-2xs);
+    border: 2px dashed var(--crimson);
+    border-radius: var(--radius-md);
+    background: rgb(244 239 230 / 0.85);
+    color: var(--crimson);
+    font-family: var(--font-decor);
+    font-size: var(--text-xs);
+    line-height: 1.2;
+    text-align: center;
+    text-transform: uppercase;
+}
