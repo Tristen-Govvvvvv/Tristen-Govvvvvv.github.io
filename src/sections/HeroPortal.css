@@ -55,6 +55,14 @@
     height: auto;
 }
 
+/* Small screens: the portal runs off the right edge of the phone, so the
+   characters are pulled in toward its middle (0.65 = 65% of their spread). */
+@media (max-width: 59.9375em) {
+    .portal__item {
+        left: calc(50% + (var(--x) - 50%) * 0.65);
+    }
+}
+
 /* Temporary stand-in shown until the real artwork exists */
 .portal__slot {
     display: grid;

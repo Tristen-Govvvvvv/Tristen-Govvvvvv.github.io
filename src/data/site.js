@@ -1,6 +1,12 @@
 // Site-wide content that more than one component needs.
 // Change text here and it updates everywhere.
 
+import ghostUrl from '../assets/hero/ghost.webp'
+import moonUrl from '../assets/hero/moon.webp'
+import skeletonUrl from '../assets/hero/skeleton.webp'
+import catUrl from '../assets/hero/cat.webp'
+import heartUrl from '../assets/hero/heart.webp'
+
 export const siteData = {
     name: 'Tristen',
 
@@ -20,13 +26,14 @@ export const siteData = {
 
     // The small characters that float out of the hero portal.
     // x and y are the centre of each one, as a percentage of the portal (0 to 100).
-    // size is its width as a percentage of the portal. src stays null until the artwork exists.
+    // size is its width as a percentage of the portal.
+    // delay staggers the gentle floating so they never move in sync.
     heroCharacters: [
-        { id: 'hand', label: 'Reaching hand', src: null, x: 37, y: 27, size: 15, rotate: -10, delay: 0 },
-        { id: 'peeper', label: 'Peeper', src: null, x: 36, y: 70, size: 13, rotate: 6, delay: 1.2 },
-        { id: 'inkling', label: 'Inkling', src: null, x: 73, y: 14, size: 14, rotate: 5, delay: 2.4 },
-        { id: 'pencil', label: 'Pencil', src: null, x: 80, y: 76, size: 13, rotate: 28, delay: 0.6 },
-        { id: 'pointer', label: 'Pointer', src: null, x: 57, y: 86, size: 9, rotate: -8, delay: 1.8 },
+        { id: 'ghost', label: 'Ghost', src: ghostUrl, x: 37, y: 30, size: 19, rotate: 0, delay: 0 },
+        { id: 'moon', label: 'Moon', src: moonUrl, x: 42, y: 56, size: 17, rotate: 0, delay: 1.6 },
+        { id: 'skeleton', label: 'Skeleton', src: skeletonUrl, x: 35, y: 75, size: 16, rotate: 0, delay: 2.8 },
+        { id: 'cat', label: 'Cat', src: catUrl, x: 76, y: 28, size: 18, rotate: 0, delay: 0.8 },
+        { id: 'heart', label: 'Heart', src: heartUrl, x: 76, y: 73, size: 17, rotate: 0, delay: 2.1 },
     ],
 
     // The CV file will live in the "public" folder, so this address works once it is added.
