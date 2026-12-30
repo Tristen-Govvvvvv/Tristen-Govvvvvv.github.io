@@ -199,30 +199,34 @@
     }
 }
 
-/* ---------- Channel buttons ---------- */
+/* ---------- Channel buttons ----------
+   Up to 10 channels fit: the arrows stay at either end and the numbers wrap
+   between them if the column is narrow. The screenshot stepper sits on its own row. */
 .controls {
     display: grid;
     gap: var(--space-sm);
     margin-top: var(--space-md);
 }
 
-@media (min-width: 40em) {
-    .controls {
-        grid-template-columns: 1fr auto;
-        align-items: center;
-    }
+.channels {
+    display: grid;
+    grid-template-columns: auto minmax(0, max-content) auto;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-xs);
 }
 
-.channels,
 .shots {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: var(--space-xs);
 }
 
 .channels__list {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: var(--space-xs);
     padding: 0;
     list-style: none;
@@ -230,9 +234,9 @@
 
 .channels__btn,
 .channels__step {
-    min-width: 2.75rem;
-    min-height: 2.75rem;
-    padding: 0.2rem 0.6rem;
+    min-width: 2.5rem;
+    min-height: 2.5rem;
+    padding: 0.2rem 0.5rem;
     background: transparent;
     border: 2px solid var(--ivory);
     border-radius: 999px;

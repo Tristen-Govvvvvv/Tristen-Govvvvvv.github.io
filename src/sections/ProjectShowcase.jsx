@@ -103,7 +103,7 @@ function ProjectShowcase() {
                                         &lsaquo;
                                     </button>
                                     <span className="shots__count">
-                                        {shotIndex + 1} / {shotCount}
+                                        Screen {shotIndex + 1} / {shotCount}
                                     </span>
                                     <button
                                         className="channels__step"

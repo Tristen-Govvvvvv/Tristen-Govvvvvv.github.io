@@ -7,7 +7,8 @@ import { pad } from '../data/projects.js'
 
 function ProjectPanel({ project }) {
     const isGroup = project.kind === 'group'
-    const platformLabel = project.platform === 'mobile' ? 'Mobile app' : 'Web app'
+    const platformLabels = { mobile: 'Mobile app', desktop: 'Desktop app', web: 'Web app' }
+    const platformLabel = platformLabels[project.platform] ?? 'Web app'
     const { github, live, caseStudy } = project.links
     const hasLinks = Boolean(github || live || caseStudy)
 
